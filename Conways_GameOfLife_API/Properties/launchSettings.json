@@ -1,27 +1,15 @@
 ﻿{
   "$schema": "https://json.schemastore.org/launchsettings.json",
-  "profiles": {
-    "http": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "http://localhost:5020",
-        "environmentVariables": {
-            "ASPNETCORE_ENVIRONMENT": "Development",
-            "API_MAX_ITERATIONS": "1000",
-            "DB_DATA_SOURCE": "Data Source=gameOfLife.db"
-        }
-    },
-    "https": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "launchBrowser": false,
-      "applicationUrl": "https://localhost:7159;http://localhost:5020",
-        "environmentVariables": {
-            "ASPNETCORE_ENVIRONMENT": "Development",
-            "API_MAX_ITERATIONS": "1000",
-            "DB_DATA_SOURCE": "Data Source=gameOfLife.db"
+    "profiles": {
+        "Conways_GameOfLife_API": {
+            "commandName": "Project",
+            "dotnetRunMessages": true,
+            "launchBrowser": true,
+            "launchUrl": "swagger",
+            "applicationUrl": "https://localhost:5021;http://localhost:5020",
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
         }
     }
-  }
 }
