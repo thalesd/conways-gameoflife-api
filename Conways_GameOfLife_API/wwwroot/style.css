@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --line: #d5dcd8;
+  --text: #1d2722;
+  --muted: #5a6760;
+  --cell: #17714a;
+  --on-cell: #ffffff;
+  --cursor: #c2570c;
+  --error: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121715;
+    --surface: #1a211e;
+    --line: #313b36;
+    --text: #e4eae7;
+    --muted: #9eaaa4;
+    --cell: #5fd39b;
+    --on-cell: #0d1f16;
+    --cursor: #ffa45c;
+    --error: #ff8a80;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 16px;
+}
+
+h1 { margin: 0; font-size: 1.5rem; }
+header p { margin: 0 0 0 auto; color: var(--muted); }
+a { color: var(--cell); }
+output { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.toolbar, form, .speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar { gap: 8px 16px; }
+
+button, select, input[type="number"] {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+select { padding: 0 8px; }
+input[type="number"] { width: 5.5rem; padding: 0 8px; }
+input[type="range"] { accent-color: var(--cell); }
+
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--cell); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary {
+  min-width: 5.5rem;
+  border-color: var(--cell);
+  background: var(--cell);
+  color: var(--on-cell);
+}
+
+:focus-visible { outline: 2px solid var(--cursor); outline-offset: 2px; }
+
+canvas {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#status { min-height: 1.5em; margin: 8px 0 16px; color: var(--muted); }
+#status.error { color: var(--error); }
